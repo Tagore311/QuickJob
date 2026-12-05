@@ -1,0 +1,23 @@
+{% extends 'jobs/base.html' %}
+{% block title %}Find Jobs | QuickJob{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">OPPORTUNITIES</p><h1>Find your next job</h1><p class="muted">Search roles by title, location or category.</p></section>
+<form class="filter-panel" method="get">
+  <label class="sr-only" for="filter-q">Keyword</label><input id="filter-q" name="q" value="{{ q }}" placeholder="Job title or keyword">
+  <label class="sr-only" for="filter-location">Location</label><input id="filter-location" name="location" value="{{ location }}" placeholder="Location">
+  <label class="sr-only" for="filter-category">Category</label><select id="filter-category" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.category_id }}" {% if selected_category == category.category_id|stringformat:'s' %}selected{% endif %}>{{ category.category_name }}</option>{% endfor %}</select>
+  <button class="button" type="submit">Apply Filters</button><a class="clear-link" href="{% url 'job_list' %}">Clear</a>
+</form>
+<p class="result-count">{{ jobs|length }} job{{ jobs|length|pluralize }} found</p>
+<div class="job-grid">
+  {% for job in jobs %}
+    <article class="job-card">
+      <span class="tag">{{ job.category.category_name|default:'Opportunity' }}</span>
+      <h3><a href="{% url 'job_detail' job.job_id %}">{{ job.job_title|default:'Untitled role' }}</a></h3>
+      <p class="company">{{ job.company.company_name|default:'Company not specified' }}</p>
+      <p class="muted">{{ job.job_location|default:'Location not specified' }}</p>
+      <div class="card-bottom"><span>{{ job.job_salary|default:'Salary not disclosed' }}</span><a href="{% url 'job_detail' job.job_id %}">View details &rarr;</a></div>
+    </article>
+  {% empty %}<div class="empty-state">No matching jobs found. Try changing your search filters.</div>{% endfor %}
+</div>
+{% endblock %}

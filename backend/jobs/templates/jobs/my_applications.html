@@ -1,0 +1,12 @@
+{% extends 'jobs/base.html' %}
+{% block title %}My Applications | QuickJob{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">YOUR ACTIVITY</p><h1>My applications</h1><p class="muted">Track the jobs you have applied for.</p></section>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Company</th><th>Applied on</th><th>Status</th></tr></thead><tbody>
+{% for row in application_rows %}<tr>
+  <td>{% if row.job %}<a href="{% url 'job_detail' row.job.job_id %}">{{ row.job.job_title }}</a>{% else %}Job #{{ row.application.job_id }}{% endif %}</td>
+  <td>{% if row.job and row.job.company %}{{ row.job.company.company_name }}{% else %}&mdash;{% endif %}</td>
+  <td>{{ row.application.applied_at|date:'d M Y' }}</td><td><span class="status">{{ row.application.status }}</span></td>
+</tr>{% empty %}<tr><td colspan="4">You have not applied for any jobs yet. <a href="{% url 'job_list' %}">Browse jobs</a>.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'jobs/base.html' %}
+{% block title %}QuickJob | Find your next opportunity{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">YOUR NEXT CAREER MOVE STARTS HERE</p>
+  <h1>Find a job that moves <span>you forward.</span></h1>
+  <p class="hero-copy">Explore opportunities, discover companies and take the next step in your career.</p>
+  <form class="search-panel" action="{% url 'job_list' %}" method="get">
+    <label class="sr-only" for="home-q">Job title or keyword</label><input id="home-q" name="q" placeholder="Job title or keyword">
+    <label class="sr-only" for="home-location">City or location</label><input id="home-location" name="location" placeholder="City or location">
+    <button class="button" type="submit">Search Jobs</button>
+  </form>
+</section>
+<section class="section-heading"><div><p class="eyebrow">EXPLORE OPPORTUNITIES</p><h2>Latest jobs</h2></div><a class="text-link" href="{% url 'job_list' %}">View all jobs →</a></section>
+<div class="job-grid">
+  {% for job in featured_jobs %}
+    <article class="job-card">
+      <span class="tag">{{ job.category.category_name|default:'Opportunity' }}</span>
+      <h3><a href="{% url 'job_detail' job.job_id %}">{{ job.job_title|default:'Untitled role' }}</a></h3>
+      <p class="company">{{ job.company.company_name|default:'Company not specified' }}</p>
+      <p class="muted">{{ job.job_location|default:'Location not specified' }}</p>
+      <div class="card-bottom"><span>{{ job.job_salary|default:'Salary not disclosed' }}</span><a href="{% url 'job_detail' job.job_id %}">Details →</a></div>
+    </article>
+  {% empty %}<div class="empty-state">No jobs are available yet. Add jobs in the admin panel or run the demo-data command.</div>{% endfor %}
+</div>
+{% endblock %}

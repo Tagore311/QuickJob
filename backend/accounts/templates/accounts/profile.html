@@ -1,0 +1,6 @@
+{% extends 'accounts/form_base.html' %}
+{% block title %}My Profile | QuickJob{% endblock %}
+{% block form_title %}Your profile{% endblock %}
+{% block form_content %}
+<form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="button full-button" type="submit">Save Profile</button></form>
+{% endblock %}

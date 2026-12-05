@@ -1,0 +1,7 @@
+{% extends 'accounts/form_base.html' %}
+{% block title %}Create Account | QuickJob{% endblock %}
+{% block form_title %}Create your account{% endblock %}
+{% block form_content %}
+<form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="button full-button" type="submit">Create Account</button></form>
+<p class="form-foot">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+{% endblock %}

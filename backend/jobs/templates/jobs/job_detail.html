@@ -1,0 +1,63 @@
+{% extends 'jobs/base.html' %}
+
+{% block title %}{{ job.job_title }} | QuickJob{% endblock %}
+
+{% block content %}
+<section class="detail-card">
+
+    <a class="back-link" href="{% url 'job_list' %}">&larr; Back to jobs</a>
+
+    <div class="detail-heading">
+        <span class="tag">{{ job.category.category_name|default:'Opportunity' }}</span>
+
+        <h1>{{ job.job_title|default:'Untitled role' }}</h1>
+
+        <p class="company">
+            {{ job.company.company_name|default:'Company not specified' }}
+        </p>
+    </div>
+
+    <div class="detail-meta">
+        <span>{{ job.job_location|default:'Location not specified' }}</span>
+        <span>{{ job.job_salary|default:'Salary not disclosed' }}</span>
+    </div>
+
+    {% if job.company.company_website %}
+        <p>
+            Company website:
+            <a href="{{ job.company.company_website }}"
+               target="_blank"
+               rel="noopener noreferrer">Visit website</a>
+        </p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Job description</h2>
+
+    <div class="description">
+        {{ job.job_description|default:'No job description has been provided.'|linebreaks }}
+    </div>
+
+    <div class="apply-area">
+        {% if user.is_authenticated %}
+            {% if already_applied %}
+                <p class="success-text">You have already applied for this job.</p>
+            {% else %}
+                <form method="post" action="{% url 'apply_job' job.job_id %}">
+                    {% csrf_token %}
+                    <button class="button" type="submit">Apply for this job</button>
+                </form>
+            {% endif %}
+        {% else %}
+            <p>
+                <a href="{% url 'login' %}?next={% url 'job_detail' job.job_id %}">
+                    Log in
+                </a>
+                to apply for this job.
+            </p>
+        {% endif %}
+    </div>
+
+</section>
+{% endblock %}
